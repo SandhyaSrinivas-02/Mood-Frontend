@@ -18,6 +18,22 @@ input {
   border-radius: 6px;
   font-size: 1rem;
 }
+select {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fff;
+  cursor: pointer;
+}
+.genderSelect {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fff;
+  cursor: pointer;
+}
 button {
   padding: 0.7rem;
   background: #4f8cff;

@@ -6,6 +6,7 @@ import styles from "./Auth.module.css";
 function Signup() {
   const [firstname, setFirstname] = useState("");
   const [lastname, setLastname] = useState("");
+  const [gender, setGender] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -23,7 +24,7 @@ function Signup() {
       const response = await fetch("http://localhost:5000/api/users/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName: firstname, lastName: lastname, email, password })
+        body: JSON.stringify({ firstName: firstname, lastName: lastname, gender, email, password })
       });
       const data = await response.json();
       if (!response.ok) {
@@ -56,6 +57,21 @@ function Signup() {
           onChange={(e) => setLastname(e.target.value)}
           required
         />
+        <select
+          className={styles.genderSelect}
+          value={gender}
+          onChange={(e) => setGender(e.target.value)}
+          required
+        >
+        <option value="" disabled hidden>
+        Gender
+        </option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+
+
         <input
           type="email"
           placeholder="Email"

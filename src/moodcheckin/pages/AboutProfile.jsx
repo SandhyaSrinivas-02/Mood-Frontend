@@ -11,6 +11,7 @@ function Profile() {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
+    gender: '',
     email: ''
   });
   const [passwordData, setPasswordData] = useState({
@@ -33,7 +34,7 @@ function Profile() {
       return;
     }
     
-    const { name, email } = userData;
+    const { name, email, gender } = userData;
     const nameParts = name ? name.split(' ') : ['', ''];
     const firstName = nameParts[0];
     const lastName = nameParts.slice(1).join(' ');
@@ -42,6 +43,7 @@ function Profile() {
     setFormData({
       firstName: firstName || '',
       lastName: lastName || '',
+      gender: gender || '',
       email: email || ''
     });
   }, [navigate]);
@@ -76,6 +78,7 @@ function Profile() {
         body: JSON.stringify({
           firstName: formData.firstName,
           lastName: formData.lastName,
+          gender: formData.gender,
           email: formData.email
         })
       });
@@ -88,6 +91,7 @@ function Profile() {
         ...userData,
         name: data.name,
         email: data.email,
+        gender: data.gender,
         _id: data._id,
         token: userData.token // Preserve the existing token
       };
@@ -214,6 +218,19 @@ function Profile() {
                   />
                 </div>
                 <div className={styles.formGroup}>
+                  <label>Gender</label>
+                  <select
+                    name="gender"
+                    value={formData.gender}
+                    onChange={handleInputChange}
+                    required
+                  >
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div className={styles.formGroup}>
                   <label>Email</label>
                   <input
                     type="email"
@@ -230,6 +247,7 @@ function Profile() {
             ) : (
               <div className={styles.info}>
                 <p><strong>Name:</strong> {user.name}</p>
+                <p><strong>Gender:</strong> {user.gender}</p>
                 <p><strong>Email:</strong> {user.email}</p>
               </div>
             )}

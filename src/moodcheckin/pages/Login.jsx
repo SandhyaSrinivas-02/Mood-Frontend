@@ -28,6 +28,7 @@ function Login() {
         _id: data._id, // Add this line
         name, 
         email: data.email, 
+        gender: data.gender,
         token: data.token 
       }));
       navigate("/");

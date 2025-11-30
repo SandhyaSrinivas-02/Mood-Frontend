@@ -11,16 +11,18 @@ import profilegirl from "../../assets/landing/profilegirl.png";
 function Landing() {
   const navigate = useNavigate();
   let user = null;
-  try {
-    user = JSON.parse(localStorage.getItem("user"));
-  } catch {}
-  // Determine profile image based on user type
-  let profileImage = null;
-  if (user && user.profileType === "boy") {
-    profileImage = profileboy;
-  } else if (user && user.profileType === "girl") {
-    profileImage = profilegirl;
-  }
+try {
+  user = JSON.parse(localStorage.getItem("user"));
+} catch {}
+
+let profileImage = null;
+
+if (user?.gender === "male") {
+  profileImage = profileboy;
+} else if (user?.gender === "female" || user?.gender === "other") {
+  profileImage = profilegirl;
+}
+
   const handleStartCheckin = () => {
     if (!user) {
       navigate("/signup");
@@ -37,10 +39,6 @@ function Landing() {
           style={{ backgroundImage: `url(${subtract})` }}
         >
           <div className={styles.cardContent}>
-            {/* Show profile image if user is logged in */}
-            {profileImage && (
-              <img src={profileImage} alt="Profile" className={styles.profileImage} />
-            )}
             <img src={group} alt="Book emoji" className={styles.emoji} />
             <h1 className={styles.title}>Instructions</h1>
             <p className={styles.subtitle}>

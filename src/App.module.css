@@ -66,6 +66,10 @@
   padding: 0;
 }
 
+select option[value=""][disabled] {
+  font-weight: 100 !important;  /* or 100 without !important if no other styles override */
+  color: #999;                  /* optional: lighter color for placeholder look */
+}
 
 @media screen and (max-width: 1024px) {
   .contentArea {
